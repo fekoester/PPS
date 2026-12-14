@@ -1,12 +1,34 @@
 # PPS: Primordial Particle System
 
-A fast C++ implementation of the **Primordial Particle System**, in which cell-like structures emerge, grow and reproduce from a one-line motion law for self-propelled particles:
+**Life-like cells that emerge, grow and divide from a single motion law: a fast, tested C++17 implementation of the Primordial Particle System (Schmickl et al., 2016).**
+
+[![CI](https://github.com/fekoester/PPS/actions/workflows/ci.yml/badge.svg)](https://github.com/fekoester/PPS/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C.svg)
+[![paper](https://img.shields.io/badge/paper-Sci.%20Rep.%206%2C%2037969-b31b1b.svg)](https://doi.org/10.1038/srep37969)
+
+<p align="center">
+  <img src="docs/pps.gif" width="420" alt="Self-propelled particles forming cell-like rings and clusters">
+</p>
+<p align="center"><em>120 × 120 world, density 0.08, paper parameters, 3,000 steps (<code>--size 120x120 --seed 4</code>). Green particles start out spread randomly and settle into a lattice; dense blue structures nucleate, grow and form rings.</em></p>
+
+Every particle only counts its neighbours on the left and on the right and turns accordingly. From that one rule, spores nucleate, grow into cell-like rings and reproduce, as described in
 
 > T. Schmickl, M. Stefanec, K. Crailsheim, *How a life-like system emerges from a simple particle motion law*, Sci. Rep. **6**, 37969 (2016), [doi:10.1038/srep37969](https://doi.org/10.1038/srep37969)
 
-![emergence of structures](docs/pps.gif)
+**Highlights**
+- The paper's discrete update and colour rule, on a torus, with the paper's default parameters.
+- O(N) cell-grid neighbour search: about 2.3 million particle-steps per second on one core.
+- Header-only simulation (`include/pps.hpp`) with no graphics dependency; SFML viewer and headless batch runs with CSV stats and frame dumps.
+- Reproducible per seed, with tests and CI.
 
-*120 × 120 world, density 0.08, paper parameters, 3,000 steps (`--size 120x120 --seed 4`). Green particles start out spread randomly and settle into a lattice; dense blue structures nucleate, grow and form rings.*
+## Quick start
+
+```bash
+sudo apt install libsfml-dev        # the viewer (optional; `make headless` builds without it)
+make
+./PPS                               # paper parameters, 150 x 150 world
+```
 
 ## The motion law
 
@@ -112,3 +134,18 @@ The old version could not show the emergent structures, and did not compile:
 - **Reflecting walls without clamping** let particles leave the box. The paper's world is a torus; walls remain an option.
 - **The colour conditions `15 > n > 13` were always false,** and the magenta class was missing.
 - **New:** an O(N) grid neighbour search, seeds, headless runs, frame dumps, viewer controls, tests, CMake and CI.
+
+## References
+
+- T. Schmickl, M. Stefanec, K. Crailsheim, *How a life-like system emerges from a simple particle motion law*, Sci. Rep. **6**, 37969 (2016), [doi:10.1038/srep37969](https://doi.org/10.1038/srep37969). This repository is an independent implementation of the model in that paper.
+
+## Related projects
+
+- [World-Simulation](https://github.com/fekoester/World-Simulation): neural-network organisms evolving on a Perlin-noise island.
+- [Ant-Simulation](https://github.com/fekoester/Ant-Simulation): ant colonies foraging with pheromone trails.
+- [Oscillator-Network-Simulation](https://github.com/fekoester/Oscillator-Network-Simulation): coupled SNIPER oscillators with delayed feedback.
+- [PWG](https://github.com/fekoester/PWG): Dwarf-Fortress-like procedural world generation.
+
+## Licence
+
+MIT, see [`LICENSE`](LICENSE).
